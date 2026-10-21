@@ -4,7 +4,6 @@
 #include "Image.h"
 #include "core.h"
 #include "descMan.h"
-#include "device.h"
 #include "vulkan/vulkan.hpp"
 
 // TODO: modernize
@@ -24,7 +23,7 @@ namespace Nova::GE {
 
     class SampledImage {
         public:
-            bool Init(Nova::GE::Device& device, u32 width, u32 height, vk::Format format, vk::ImageUsageFlags usage, vk::Sampler sampler);
+            bool Init(VmaAllocator allocator, vk::Device device, u32 width, u32 height, vk::Format format, vk::ImageUsageFlags usage, vk::Sampler sampler);
             void Shutdown();
 
             bool InitFromExisting(ref<Image> image, ImageViewHandle view, vk::Sampler sampler);

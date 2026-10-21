@@ -1,15 +1,16 @@
 #include "sampledImage.h"
 #include "Image.h"
 #include "core.h"
+#include "system.h"
 #include <vulkan/vulkan_core.h>
 
 namespace Nova::GE {
-    bool SampledImage::Init(Device& device, u32 width, u32 height, vk::Format format, vk::ImageUsageFlags usage, vk::Sampler sampler) {
+    bool SampledImage::Init(VmaAllocator allocator, vk::Device dev, u32 width, u32 height, vk::Format format, vk::ImageUsageFlags usage, vk::Sampler sampler) {
         m_sampler = sampler;
         m_owned = true;
         auto imageCI = CreateInfo::Image::Builder()
-            .setAllocator(&device.getAllocator())
-            .setDevice(device.getDevice())
+            .setAllocator(&allocator)
+            .setDevice(dev)
             .setFormat(format)
             .setExtent(width,height)
             .build();

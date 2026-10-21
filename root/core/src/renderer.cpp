@@ -80,6 +80,7 @@ namespace Nova::Graphics {
         
         if (!m_swapchain->advanceFrame()) {
             // Resize
+            GE::Render::updateRenderTargetExtent(m_renderTarget);
 
             for (auto camera : m_cameras)
                 camera->setAspect(m_swapchain->getExtent().width / (float)m_swapchain->getExtent().height);

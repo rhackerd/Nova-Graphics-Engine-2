@@ -4,6 +4,7 @@
 #include "descMan.h"
 #include "swapchain.h"
 #include "system.h"
+#include "vulkan/vulkan.hpp"
 
 namespace Nova::Graphics {
     class Graphics {
@@ -27,5 +28,6 @@ namespace Nova::Graphics {
         Nova::GE::Device    m_device;
         Nova::GE::Swapchain m_swapchain;
         SDL_Window*         m_window;
+        vk::SurfaceKHR surface;
     };
 }

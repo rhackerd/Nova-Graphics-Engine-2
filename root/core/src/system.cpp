@@ -1,6 +1,7 @@
 #include "system.h"
 #include "vulkan/vulkan.hpp"
 #include <fmt/format.h>
+#include <vulkan/vulkan_core.h>
 
 namespace Nova::GE {
     bool System::init(CreateInfo::System& createInfo) {
@@ -79,8 +80,8 @@ namespace Nova::GE {
     void System::shutdown() {
         if (!instance) return;
         printf("system shutdown(): Shutting down System\n");
-        instance.destroy();
+        vkDestroyInstance(instance, nullptr);
         instance = nullptr;
-        printf("system shutdown(): Shutting down\n");
+        printf("system shutdown(): destroyed\n");
     }
 };

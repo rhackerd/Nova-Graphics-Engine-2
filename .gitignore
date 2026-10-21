@@ -26,4 +26,5 @@ CMakeFiles
 bin
 .cache
 compile_commands.json
-imgui.ini
+imgui.ini.xmake/
+build/

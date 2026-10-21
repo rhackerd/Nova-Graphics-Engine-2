@@ -213,17 +213,20 @@ namespace Nova::GE::Render {
         };
     }
 
+    inline void updateRenderTargetExtent(RenderTarget& t) {
+        t.extent[0] = t.swapchain->getExtent().width;
+        t.extent[1] = t.swapchain->getExtent().height;
+    }
+
     inline void updateRenderTarget(RenderTarget& t) {
         t.image  = t.swapchain->getCurrentImage();
         t.view   = t.swapchain->getCurrentImageView();
         // t.extent = {(float)t.swapchain->getExtent().width, (float)t.swapchain->getExtent().height};
-        t.extent[0] = t.swapchain->getExtent().width;
-        t.extent[1] = t.swapchain->getExtent().height;
         t.depthImage = t.swapchain->getCurrentDepthImage();
         t.depthView = t.swapchain->getCurrentDepthImageView();
         t.msView = t.swapchain->getCurrentMSColorImageView();
         t.msImage = t.swapchain->getCurrentMSColorImage();
-        t.sampleCount = t.swapchain->getSampleCount();
+        // t.sampleCount = t.swapchain->getSampleCount();
     }
 
     // -------------------------------------------------------------------------

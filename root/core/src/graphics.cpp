@@ -54,6 +54,7 @@ namespace Nova::Graphics {
         if(!m_swapchain.init(scCI)) return false;
 
         m_window = window;
+        this->surface = surface;
 
         return true;
     }
@@ -61,6 +62,7 @@ namespace Nova::Graphics {
     void Graphics::shutdown() {
         m_swapchain.shutdown();
         SDL_DestroyWindowSurface(m_window);
+        SDL_Vulkan_DestroySurface(m_system.getInstance(), surface, nullptr);
         SDL_DestroyWindow(m_window);
         m_device.shutdown();
         m_system.shutdown();

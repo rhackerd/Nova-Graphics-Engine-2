@@ -8,6 +8,7 @@
 #include "descMan.h"
 #include "pipeline.h"
 #include "system.h"
+#include "texture.h"
 #include "uniformBuffer.h"
 #include "vulkan/vulkan.hpp"
 #include <fmt/format.h>
@@ -218,6 +219,10 @@ namespace Nova::GE {
                 // NOVA_INFO(*log, "Made a uniform buffer");
                 return buffer;
             }
+            [[nodiscard]]
+            weakRef<Texture> createTexture(std::string path) {
+
+            }
 
             // TODO: also probably move to somewhere else for example Image could be candidate
             void uploadToImage(ref<Image>, void* pixels);
@@ -308,6 +313,9 @@ namespace Nova::GE {
             usize samplerDescSize = 0;
             usize ssboDescSize = 0;
             usize imageDescSize = 0;
+
+            vk::Sampler normal_sampler;
+            
 
             float m_queuePriority = 1.0f;
 
